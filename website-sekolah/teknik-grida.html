@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teknik Grida - SMKS PGRI 2 Geneng</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body style="font-family: 'Poppins', sans-serif;">
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="https://smkpgri2geneng-ngawi.sch.id/media_library/images/ef3550c23c17d2e46d12ef7ed79621df.png" alt="Logo Grida" style="width: 40px; height: 40px; object-fit: contain;" onerror="this.style.display='none'">
+                <h1>SMKS PGRI 2 GENENG</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="teknik-grida.html" class="active">Teknik Grida</a></li>
+                    <li><a href="shopie-grida.html">Shopie Grida</a></li>
+                    <li><a href="jadwal-storing.html">Jadwal Storing</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-content">
+            <!-- Ditambahkan ID agar bisa diubah dari admin -->
+            <h2 id="tampilJudulTeknikPage">Program Keahlian - Teknik Grida 🛠️</h2>
+            <p id="tampilDescTeknikPage">Pilihan program kejuruan unggulan yang dirancang khusus sesuai dengan kebutuhan dunia usaha dan industri (DUDI).</p>
+
+            <div class="grid-container">
+                <div class="card">
+                    <img src="images/tab.jpg" alt="Teknik Alat Berat" onerror="this.src='https://i.pinimg.com/736x/16/10/76/161076c55ee58a0f3711f91d2ae6cea1.jpg'">
+                    <h3>🚜 Teknik Alat Berat</h3>
+                    <p>Mempelajari perawatan, perbaikan, dan operasional mesin berat alat konstruksi dan pertambangan.</p>
+                </div>
+                <div class="card">
+                    <img src="images/tpm.jpg" alt="Teknik Pemesinan" onerror="this.src='https://i.pinimg.com/736x/16/10/76/161076c55ee58a0f3711f91d2ae6cea1.jpg'">
+                    <h3>⚡ Teknik Pemesinan</h3>
+                    <p>Fokus pada proses manufaktur logam menggunakan mesin bubut, frais, CNC, dan peralatan presisi.</p>
+                </div>
+                <div class="card">
+                    <img src="images/tkr.jpg" alt="Kendaraan Ringan" onerror="this.src='https://i.pinimg.com/736x/16/10/76/161076c55ee58a0f3711f91d2ae6cea1.jpg'">
+                    <h3>🚗 Teknik Kendaraan Ringan</h3>
+                    <p>Keahlian khusus dalam perawatan mesin mobil, kelistrikan otomotif, dan sistem pemeliharaan modern.</p>
+                </div>
+                <div class="card">
+                    <img src="images/tkj.jpg" alt="TKJ" onerror="this.src='https://i.pinimg.com/736x/16/10/76/161076c55ee58a0f3711f91d2ae6cea1.jpg'">
+                    <h3>💻 Teknik Komputer & Jaringan</h3>
+                    <p>Mempelajari perakitan PC, instalasi sistem operasi, konfigurasi router, dan keamanan jaringan.</p>
+                </div>
+                <!-- Pengisi Kolong Kosong dengan Animasi Pink Bergerak -->
+<div class="promo-filler-card">
+    <span class="floating-decor decor-1">🌸</span>
+    <span class="floating-decor decor-2">💖</span>
+    <span class="floating-decor decor-3">✨</span>
+
+    <div class="floating-icon">🎓💖</div>
+    <h3 style="color: var(--dark-pink); font-size: 1.4rem; margin-bottom: 8px;">
+        Siap Jadi Generasi Teknik Unggul?
+    </h3>
+    <p style="color: #555; max-width: 450px; margin-bottom: 18px;">
+        Bergabunglah bersama keluarga besar <strong>SMKS PGRI 2 Geneng</strong>! Wujudkan masa depan cerah dengan fasilitas praktik modern dan siap kerja. 🚀✨
+    </p>
+    <a href="shopie-grida.html" class="btn-pink">Lihat Karya Siswa Grida 🌸</a>
+</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Tempat menampung daftar jurusan tambahan yang diatur dari admin -->
+    <div id="teknikContainer" style="max-width: 900px; margin: 25px auto; display: flex; flex-direction: column; gap: 20px; padding: 0 20px;"></div>
+
+<script>
+    window.addEventListener("DOMContentLoaded", () => {
+        // 1. Sinkronisasi Judul & Deskripsi Halaman dari Admin
+        if (localStorage.getItem("grida_judul_teknik_page")) {
+            document.getElementById("tampilJudulTeknikPage").innerText = localStorage.getItem("grida_judul_teknik_page");
+        }
+        if (localStorage.getItem("grida_desc_teknik_page")) {
+            document.getElementById("tampilDescTeknikPage").innerText = localStorage.getItem("grida_desc_teknik_page");
+        }
+
+        // 2. Render Daftar Jurusan Tambahan dari Admin
+        const container = document.getElementById("teknikContainer");
+        const list = JSON.parse(localStorage.getItem("grida_teknik_list") || "[]");
+
+        if (list.length > 0 && container) {
+            list.forEach(item => {
+                const box = document.createElement("div");
+                box.style.background = "white";
+                box.style.border = "2.5px solid #ffc2d4";
+                box.style.borderRadius = "18px";
+                box.style.padding = "24px";
+                box.style.boxShadow = "0 8px 20px rgba(255,71,126,0.08)";
+                box.innerHTML = `
+                    <h3 style="color: #a4133c; margin-bottom: 8px; font-size: 1.25rem;">⚙️ ${item.title}</h3>
+                    <p style="color: #7a3e56; margin: 0; line-height: 1.6; font-size: 0.95rem;">${item.desc}</p>
+                `;
+                container.appendChild(box);
+            });
+        }
+    });
+</script>
+</body>
+</html>

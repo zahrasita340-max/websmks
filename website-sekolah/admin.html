@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin Terpusat - SMKS PGRI 2 Geneng</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body style="background: linear-gradient(180deg, #fff5f9 0%, #ffe8f1 100%); min-height: 100vh; margin: 0; font-family: 'Poppins', sans-serif;">
+
+    <!-- Admin Bar Header -->
+    <div style="background: linear-gradient(90deg, #a4133c, #e01e5a, #ff477e); color: white; padding: 12px 20px; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 16px rgba(164,19,60,0.3);">
+        <div style="max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <span style="font-weight: 600; font-size: 0.9rem;">🌸 PANEL ADMIN TERPUSAT (Sinkron ke Website Utama)</span>
+            <div style="display: flex; gap: 10px;">
+                <a href="index.html" style="background: white; color: #e01e5a; padding: 6px 14px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 0.85rem;">🌐 Lihat Website Utama</a>
+                <button onclick="logoutAdmin()" style="background: #4a152b; color: white; border: none; padding: 6px 14px; border-radius: 999px; font-weight: 600; font-size: 0.85rem; cursor: pointer;">🚪 Keluar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Konten Utama Dashboard Admin -->
+    <div style="max-width: 900px; margin: 35px auto; padding: 0 20px;">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <span style="display: inline-block; background: #ffe3ec; color: #e01e5a; border: 1.5px solid #ff9ebb; padding: 6px 16px; border-radius: 999px; font-weight: 700; font-size: 0.82rem; margin-bottom: 10px;">⚙️ Dashboard Administrator</span>
+            <h2 style="color: #a4133c; font-size: 1.8rem; margin-bottom: 6px;">Dashboard Pengaturan Admin</h2>
+            <p style="color: #7a3e56; font-size: 0.9rem;">Ubah teks beranda, profil, jurusan teknik, shopie grida, dan jadwal storing di bawah ini.</p>
+        </div>
+
+        <!-- 1. Edit Beranda & Profil -->
+        <div style="background: white; border: 2.5px solid #ffc2d4; border-radius: 22px; padding: 26px; margin-bottom: 24px; box-shadow: 0 10px 30px rgba(255,71,126,0.12);">
+            <h3 style="color: #a4133c; margin-bottom: 16px; font-size: 1.15rem;">✨ 1. Edit Informasi Beranda & Profil</h3>
+            
+            <div style="margin-bottom: 16px;">
+                <label style="display: block; font-weight: 600; font-size: 0.85rem; color: #a4133c; margin-bottom: 6px;">Teks Berjalan (Marquee):</label>
+                <input type="text" id="inputMarquee" placeholder="Masukkan teks berjalan baru..." style="width: 100%; padding: 11px 14px; border: 2px solid #ffc2d4; border-radius: 12px; outline: none; font-family: 'Poppins'; box-sizing: border-box;" />
+            </div>
+
+            <div style="margin-bottom: 16px;">
+                <label style="display: block; font-weight: 600; font-size: 0.85rem; color: #a4133c; margin-bottom: 6px;">Judul Utama Beranda:</label>
+                <input type="text" id="inputJudul" placeholder="Contoh: Selamat Datang di Grida 👋" style="width: 100%; padding: 11px 14px; border: 2px solid #ffc2d4; border-radius: 12px; outline: none; font-family: 'Poppins'; box-sizing: border-box;" />
+            </div>
+
+            <div style="margin-bottom: 16px;">
+                <label style="display: block; font-weight: 600; font-size: 0.85rem; color: #a4133c; margin-bottom: 6px;">Deskripsi Utama Beranda:</label>
+                <textarea id="inputDeskripsiBeranda" rows="3" placeholder="Tulis deskripsi singkat sekolah..." style="width: 100%; padding: 11px 14px; border: 2px solid #ffc2d4; border-radius: 12px; outline: none; font-family: 'Poppins'; box-sizing: border-box;"></textarea>
+            </div>
+
+            <div style="margin-bottom: 16px;">
+                <label style="display: block; font-weight: 600; font-size: 0.85rem; color: #a4133c; margin-bottom: 6px;">URL / Nama File Foto Utama Kampus:</label>
+                <input type="text" id="inputFotoKampus" placeholder="Contoh: gambar-kampus.jpg" style="width: 100%; padding: 11px 14px; border: 2px solid #ffc2d4; border-radius: 12px; outline: none; font-family: 'Poppins'; box-sizing: border-box;" />
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; font-weight: 600; font-size: 0.85rem; color: #a4133c; margin-bottom: 6px;">Keterangan Foto (Caption):</label>
+                <input type="text" id="inputCaptionFoto" placeholder="Contoh: Suasana Lingkungan Kampus SMKS PGRI 2 Geneng 🏫💕" style="width: 100%; padding: 11px 14px; border: 2px solid #ffc2d4; border-radius: 12px; outline: none; font-family: 'Poppins'; box-sizing: border-box;" />
+            </div>
+
+            <!-- Bagian Edit 3 Kartu Informasi -->
+            <hr style="border: 0; border-top: 2px dashed #ffd1dc; margin: 20px 0;">
+            <h4 style="color: #a4133c; font-size: 1rem; margin-bottom: 14px;">📦 Edit 3 Kartu Informasi</h4>
+
+            <!-- Kartu 1 -->
+            <div style="background: #fff0f4; padding: 14px; border-radius: 14px; margin-bottom: 12px; border: 1.5px solid #ffc2d4;">
+                <label style="display: block; font-weight: 600; font-size: 0.8rem; color: #a4133c; margin-bottom: 4px;">Judul Kartu 1:</label>
+                <input type="text" id="inputJudulKartu1" style="width: 100%; padding: 8px 12px; border: 1.5px solid #ffc2d4; border-radius: 8px; margin-bottom: 8px; box-sizing: border-box;" />
+                <label style="display: block; font-weight: 600; font-size: 0.8rem; color: #a4133c; margin-bottom: 4px;">Isi Kartu 1:</label>
+                <textarea id="inputIsiKartu1" rows="2" style="width: 100%; padding: 8px 12px; border: 1.5px solid #ffc2d4; border-radius: 8px; box-sizing: border-box;"></textarea>
+            </div>
+
+            <!-- Kartu 2 -->
+            <div style="background: #fff0f4; padding: 14px; border-radius: 14px; margin-bottom: 12px; border: 1.5px solid #ffc2d4;">
+                <label style="display: block; font-weight: 600; font-size: 0.8rem; color: #a4133c; margin-bottom: 4px;">Judul Kartu 2:</label>
+                <input type="text" id="inputJudulKartu2" style="width: 100%; padding: 8px 12px; border: 1.5px solid #ffc2d4; border-radius: 8px; margin-bottom: 8px; box-sizing: border-box;" />
+                <label style="display: block; font-weight: 600; font-size: 0.8rem; color: #a4133c; margin-bottom: 4px;">Isi Kartu 2:</label>
+                <textarea id="inputIsiKartu2" rows="2" style="width: 100%; padding: 8px 12px; border: 1.5px solid #ffc2d4; border-radius: 8px; box-sizing: border-box;"></textarea>
+            </div>
+
+            <!-- Kartu 3 -->
+            <div style="background: #fff0f4; padding: 14px; border-radius: 14px; margin-bottom: 20px; border: 1.5px solid #ffc2d4;">
+                <label style="display: block; font-weight: 600; font-size: 0.8rem; color: #a4133c; margin-bottom: 4px;">Judul Kartu 3:</label>
+                <input type="text" id="inputJudulKartu3" style="width: 100%; padding: 8px 12px; border: 1.5px solid #ffc2d4; border-radius: 8px; margin-bottom: 8px; box-sizing: border-box;" />
+                <label style="display: block; font-weight: 600; font-size: 0.8rem; color: #a4133c; margin-bottom: 4px;">Isi Kartu 3:</label>
+                <textarea id="inputIsiKartu3" rows="2" style="width: 100%; padding: 8px 12px; border: 1.5px solid #ffc2d4; border-radius: 8px; box-sizing: border-box;"></textarea>
+            </div>
+
+            <button onclick="simpanBeranda()" style="background: linear-gradient(135deg, #ff477e, #e01e5a); color: white; border: none; padding: 11px 20px; border-radius: 12px; font-weight: 700; font-size: 0.9rem; cursor: pointer;">💾 Simpan Beranda & Profil</button>
+        </div>
+
+        <!-- 2. Edit Teknik Grida (Jurusan) -->
+        <div style="background: white; border: 2.5px solid #ffc2d4; border-radius: 22px; padding: 26px; margin-bottom: 24px; box-shadow: 0 10px 30px rgba(255,71,126,0.12);">
+            <h3 style="color: #a4133c; margin-bottom: 16px; font-size: 1.15rem;">⚙️ 2. Kelola Halaman Teknik Grida (Jurusan)</h3>
+            
+            <div style="background: #fff0f4; padding: 14px; border-radius: 14px; margin-bottom: 16px; border: 1.5px solid #ffc2d4;">
+                <h4 style="color: #a4133c; font-size: 0.9rem; margin-bottom: 10px;">✨ Edit Judul & Deskripsi Halaman Teknik</h4>
+                <div style="margin-bottom: 10px;">
+                    <label style="display: block; font-weight: 600; font-size: 0.8rem; color: #a4133c; margin-bottom: 4px;">Judul Halaman Teknik:</label>
+                    <input type="text" id="inputJudulTeknikPage" placeholder="Contoh: Program Keahlian - Teknik Grida 🛠️" style="width: 100%; padding: 9px 12px; border: 1.5px solid #ffc2d4; border-radius: 8px; box-sizing: border-box;" />
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <label style="display: block; font-weight: 600; font-size: 0.8rem; color: #a4133c; margin-bottom: 4px;">Deskripsi Pengantar:</label>
+                    <textarea id="inputDescTeknikPage" rows="2" placeholder="Tulis deskripsi pengantar..." style="width: 100%; padding: 9px 12px; border: 1.5px solid #ffc2d4; border-radius: 8px; box-sizing: border-box;"></textarea>
+                </div>
+                <button onclick="simpanHeaderTeknik()" style="background: #a4133c; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 0.8rem; cursor: pointer;">💾 Simpan Header Teknik</button>
+            </div>
+
+            <div style="margin-bottom: 14px;">
+                <label style="display: block; font-weight: 600; font-size: 0.85rem; color: #a4133c; margin-bottom: 6px;">Nama Kejuruan / Jurusan:</label>
+                <input type="text" id="inputTeknikTitle" placeholder="Contoh: Teknik Komputer & Jaringan (TKJ)" style="width: 100%; padding: 11px 14px; border: 2px solid #ffc2d4; border-radius: 12px; outline: none; box-sizing: border-box;" />
+            </div>
+
+            <div style="margin-bottom: 14px;">
+                <label style="display: block; font-weight: 600; font-size: 0.85rem; color: #a4133c; margin-bottom: 6px;">Deskripsi Jurusan:</label>
+                <textarea id="inputTeknikDesc" rows="3" placeholder="Penjelasan singkat kejuruan..." style="width: 100%; padding: 11px 14px; border: 2px solid #ffc2d4; border-radius: 12px; outline: none; box-sizing: border-box;"></textarea>
+            </div>
+
+            <button onclick="tambahTeknik()" style="background: linear-gradient(135deg, #ff477e, #e01e5a); color: white; border: none; padding: 11px 20px; border-radius: 12px; font-weight: 700; font-size: 0.9rem; cursor: pointer; margin-bottom: 20px;">➕ Tambah Jurusan Teknik Baru</button>
+
+            <h4 style="color: #a4133c; font-size: 0.95rem; margin-bottom: 10px;">Daftar Jurusan Saat Ini:</h4>
+            <div id="adminTeknikList" style="display: flex; flex-direction: column; gap: 10px;"></div>
+        </div>
+
+        <!-- 3. Edit Shopie Grida -->
+        <div style="background: white; border: 2.5px solid #ffc2d4; border-radius: 22px; padding: 26px; margin-bottom: 24px; box-shadow: 0 10px 30px rgba(255,71,126,0.12);">
+            <h3 style="color: #a4133c; margin-bottom: 16px; font-size: 1.15rem;">🛍️ 3. Kelola Produk Shopie Grida</h3>
+            
+            <div style="background: #fff0f4; padding: 14px; border-radius: 14px; margin-bottom: 16px; border: 1.5px solid #ffc2d4;">
+                <h4 style="color: #a4133c; font-size: 0.9rem; margin-bottom: 10px;">✨ Edit Judul & Deskripsi Halaman Shopie</h4>
+                <div style="margin-bottom: 10px;">
+                    <label style="display: block; font-weight: 600; font-size: 0.8rem; color: #a4133c; margin-bottom: 4px;">Judul Halaman Shopie:</label>
+                    <input type="text" id="inputJudulShopiePage" placeholder="Contoh: Shopie Grida - Toko & Katalog Produk 🛍️" style="width: 100%; padding: 9px 12px; border: 1.5px solid #ffc2d4; border-radius: 8px; box-sizing: border-box;" />
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <label style="display: block; font-weight: 600; font-size: 0.8rem; color: #a4133c; margin-bottom: 4px;">Deskripsi Pengantar Shopie:</label>
+                    <textarea id="inputDescShopiePage" rows="2" placeholder="Selamat datang di Shopie Grida!..." style="width: 100%; padding: 9px 12px; border: 1.5px solid #ffc2d4; border-radius: 8px; box-sizing: border-box;"></textarea>
+                </div>
+                <button onclick="simpanHeaderShopie()" style="background: #a4133c; color: white; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 0.8rem; cursor: pointer;">💾 Simpan Header Shopie</button>
+            </div>
+
+            <div style="margin-bottom: 14px;">
+                <label style="display: block; font-weight: 600; font-size: 0.85rem; color: #a4133c; margin-bottom: 6px;">Nama Produk / Jasa:</label>
+                <input type="text" id="inputShopieTitle" placeholder="Contoh: Kompor Biomassa Grida" style="width: 100%; padding: 11px 14px; border: 2px solid #ffc2d4; border-radius: 12px; outline: none; box-sizing: border-box;" />
+            </div>
+            <div style="margin-bottom: 14px;">
+                <label style="display: block; font-weight: 600; font-size: 0.85rem; color: #a4133c; margin-bottom: 6px;">URL / Nama File Gambar Produk:</label>
+                <input type="text" id="inputShopieImg" placeholder="Contoh: images/kompor.jpg" style="width: 100%; padding: 11px 14px; border: 2px solid #ffc2d4; border-radius: 12px; outline: none; box-sizing: border-box;" />
+            </div>
+            <div style="margin-bottom: 14px;">
+                <label style="display: block; font-weight: 600; font-size: 0.85rem; color: #a4133c; margin-bottom: 6px;">Deskripsi Singkat Produk:</label>
+                <input type="text" id="inputShopieDesc" placeholder="Contoh: Kompor hemat energi." style="width: 100%; padding: 11px 14px; border: 2px solid #ffc2d4; border-radius: 12px; outline: none; box-sizing: border-box;" />
+            </div>
+            <div style="margin-bottom: 14px;">
+                <label style="display: block; font-weight: 600; font-size: 0.85rem; color: #a4133c; margin-bottom: 6px;">Harga Produk:</label>
+                <input type="text" id="inputShopiePrice" placeholder="Contoh: Rp 250.000" style="width: 100%; padding: 11px 14px; border: 2px solid #ffc2d4; border-radius: 12px; outline: none; box-sizing: border-box;" />
+            </div>
+            <button onclick="tambahShopie()" style="background: linear-gradient(135deg, #ff477e, #e01e5a); color: white; border: none; padding: 11px 20px; border-radius: 12px; font-weight: 700; font-size: 0.9rem; cursor: pointer; margin-bottom: 20px;">🛍️ Tambah Produk Shopie</button>
+
+            <h4 style="color: #a4133c; font-size: 0.95rem; margin-bottom: 10px;">Daftar Produk Saat Ini:</h4>
+            <div id="adminShopieList" style="display: flex; flex-direction: column; gap: 10px;"></div>
+        </div>
+
+        <!-- 4. Edit Jadwal Storing -->
+        <div style="background: white; border: 2.5px solid #ffc2d4; border-radius: 22px; padding: 26px; margin-bottom: 24px; box-shadow: 0 10px 30px rgba(255,71,126,0.12);">
+            <h3 style="color: #a4133c; margin-bottom: 16px; font-size: 1.15rem;">🖥️ 4. Kelola Jadwal Storing TKJ</h3>
+            <div style="margin-bottom: 14px;">
+                <label style="display: block; font-weight: 600; font-size: 0.85rem; color: #a4133c; margin-bottom: 6px;">Hari & Waktu:</label>
+                <input type="text" id="inputJadwalHari" placeholder="Contoh: Senin, 14.00 WIB" style="width: 100%; padding: 11px 14px; border: 2px solid #ffc2d4; border-radius: 12px; outline: none; box-sizing: border-box;" />
+            </div>
+            <div style="margin-bottom: 14px;">
+                <label style="display: block; font-weight: 600; font-size: 0.85rem; color: #a4133c; margin-bottom: 6px;">Kegiatan & Penanggung Jawab:</label>
+                <input type="text" id="inputJadwalKegiatan" placeholder="Contoh: Pengecekan Router (Bpk. Ahmad)" style="width: 100%; padding: 11px 14px; border: 2px solid #ffc2d4; border-radius: 12px; outline: none; box-sizing: border-box;" />
+            </div>
+            <button onclick="tambahJadwal()" style="background: linear-gradient(135deg, #ff477e, #e01e5a); color: white; border: none; padding: 11px 20px; border-radius: 12px; font-weight: 700; font-size: 0.9rem; cursor: pointer; margin-bottom: 20px;">📅 Tambah Jadwal Storing</button>
+
+            <h4 style="color: #a4133c; font-size: 0.95rem; margin-bottom: 10px;">Daftar Jadwal Saat Ini:</h4>
+            <div id="adminJadwalList" style="display: flex; flex-direction: column; gap: 10px;"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" style="position: fixed; bottom: 24px; right: 24px; background: #e01e5a; color: white; padding: 12px 22px; border-radius: 999px; font-weight: 600; box-shadow: 0 10px 25px rgba(224,30,90,0.35); z-index: 3000; display: none;">Perubahan berhasil disimpan! 💖</div>
+
+    <!-- Script Admin Lengkap -->
+    <script>
+        window.addEventListener("DOMContentLoaded", () => {
+            // Pengaman Sesi Login
+            if (localStorage.getItem("grida_is_logged_in") !== "true") {
+                window.location.href = "login.html";
+                return;
+            }
+
+            // Load data beranda & profil ke form admin
+            if(localStorage.getItem("grida_marquee")) document.getElementById("inputMarquee").value = localStorage.getItem("grida_marquee");
+            if(localStorage.getItem("grida_beranda_judul")) document.getElementById("inputJudul").value = localStorage.getItem("grida_beranda_judul");
+            if(localStorage.getItem("grida_deskripsi")) document.getElementById("inputDeskripsiBeranda").value = localStorage.getItem("grida_deskripsi");
+            if(localStorage.getItem("grida_foto_kampus")) document.getElementById("inputFotoKampus").value = localStorage.getItem("grida_foto_kampus");
+            if(localStorage.getItem("grida_caption_foto")) document.getElementById("inputCaptionFoto").value = localStorage.getItem("grida_caption_foto");
+
+            if(localStorage.getItem("grida_jk1_judul")) document.getElementById("inputJudulKartu1").value = localStorage.getItem("grida_jk1_judul");
+            if(localStorage.getItem("grida_jk1_isi")) document.getElementById("inputIsiKartu1").value = localStorage.getItem("grida_jk1_isi");
+            if(localStorage.getItem("grida_jk2_judul")) document.getElementById("inputJudulKartu2").value = localStorage.getItem("grida_jk2_judul");
+            if(localStorage.getItem("grida_jk2_isi")) document.getElementById("inputIsiKartu2").value = localStorage.getItem("grida_jk2_isi");
+            if(localStorage.getItem("grida_jk3_judul")) document.getElementById("inputJudulKartu3").value = localStorage.getItem("grida_jk3_judul");
+            if(localStorage.getItem("grida_jk3_isi")) document.getElementById("inputIsiKartu3").value = localStorage.getItem("grida_jk3_isi");
+
+            // Load data Halaman Teknik
+            if(localStorage.getItem("grida_judul_teknik_page")) document.getElementById("inputJudulTeknikPage").value = localStorage.getItem("grida_judul_teknik_page");
+            if(localStorage.getItem("grida_desc_teknik_page")) document.getElementById("inputDescTeknikPage").value = localStorage.getItem("grida_desc_teknik_page");
+
+            // Load data Halaman Shopie
+            if(localStorage.getItem("grida_judul_shopie_page")) document.getElementById("inputJudulShopiePage").value = localStorage.getItem("grida_judul_shopie_page");
+            if(localStorage.getItem("grida_desc_shopie_page")) document.getElementById("inputDescShopiePage").value = localStorage.getItem("grida_desc_shopie_page");
+
+            // Render list data lainnya
+            renderAdminTeknik();
+            renderAdminShopie();
+            renderAdminJadwal();
+        });
+
+        // 1. Fungsi Beranda & Profil
+        function simpanBeranda() {
+            const m = document.getElementById("inputMarquee").value;
+            const j = document.getElementById("inputJudul").value;
+            const desc = document.getElementById("inputDeskripsiBeranda").value;
+            const foto = document.getElementById("inputFotoKampus").value;
+            const caption = document.getElementById("inputCaptionFoto").value;
+
+            const jk1_j = document.getElementById("inputJudulKartu1").value;
+            const jk1_i = document.getElementById("inputIsiKartu1").value;
+            const jk2_j = document.getElementById("inputJudulKartu2").value;
+            const jk2_i = document.getElementById("inputIsiKartu2").value;
+            const jk3_j = document.getElementById("inputJudulKartu3").value;
+            const jk3_i = document.getElementById("inputIsiKartu3").value;
+
+            if (m) localStorage.setItem("grida_marquee", m);
+            if (j) localStorage.setItem("grida_beranda_judul", j);
+            if (desc) localStorage.setItem("grida_deskripsi", desc);
+            if (foto) localStorage.setItem("grida_foto_kampus", foto);
+            if (caption) localStorage.setItem("grida_caption_foto", caption);
+
+            if (jk1_j) localStorage.setItem("grida_jk1_judul", jk1_j);
+            if (jk1_i) localStorage.setItem("grida_jk1_isi", jk1_i);
+            if (jk2_j) localStorage.setItem("grida_jk2_judul", jk2_j);
+            if (jk2_i) localStorage.setItem("grida_jk2_isi", jk2_i);
+            if (jk3_j) localStorage.setItem("grida_jk3_judul", jk3_j);
+            if (jk3_i) localStorage.setItem("grida_jk3_isi", jk3_i);
+
+            tampilkanToast("Beranda & Profil berhasil diperbarui! ✨");
+        }
+
+        // Simpan Header Halaman Teknik
+        function simpanHeaderTeknik() {
+            const jt = document.getElementById("inputJudulTeknikPage").value;
+            const dt = document.getElementById("inputDescTeknikPage").value;
+            if (jt) localStorage.setItem("grida_judul_teknik_page", jt);
+            if (dt) localStorage.setItem("grida_desc_teknik_page", dt);
+            tampilkanToast("Header Halaman Teknik berhasil disimpan! 🛠️");
+        }
+
+        // Simpan Header Halaman Shopie
+        function simpanHeaderShopie() {
+            const js = document.getElementById("inputJudulShopiePage").value;
+            const ds = document.getElementById("inputDescShopiePage").value;
+            if (js) localStorage.setItem("grida_judul_shopie_page", js);
+            if (ds) localStorage.setItem("grida_desc_shopie_page", ds);
+            tampilkanToast("Header Halaman Shopie berhasil disimpan! 🛍️");
+        }
+
+        // 2. Fungsi Teknik Grida (Jurusan)
+        function renderAdminTeknik() {
+            const container = document.getElementById("adminTeknikList");
+            if (!container) return;
+            container.innerHTML = "";
+            
+            let list = JSON.parse(localStorage.getItem("grida_teknik_list") || "[]");
+            if (list.length === 0) {
+                container.innerHTML = `<p style="font-size: 0.85rem; color: #7a3e56; font-style: italic;">Belum ada jurusan ditambahkan.</p>`;
+                return;
+            }
+
+            list.forEach((item, index) => {
+                const box = document.createElement("div");
+                box.style.cssText = "background: #fff0f6; border: 1.5px solid #ffc2d4; border-radius: 12px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px;";
+                box.innerHTML = `
+                    <div style="flex: 1;">
+                        <strong style="color: #a4133c; font-size: 0.9rem;">${item.title}</strong>
+                        <p style="color: #7a3e56; font-size: 0.8rem; margin: 4px 0 0 0;">${item.desc}</p>
+                    </div>
+                    <div style="display: flex; gap: 6px;">
+                        <button onclick="editTeknik(${index})" style="background: #3b82f6; color: white; border: none; padding: 6px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer;">Edit</button>
+                        <button onclick="hapusTeknik(${index})" style="background: #dc2626; color: white; border: none; padding: 6px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer;">Hapus</button>
+                    </div>
+                `;
+                container.appendChild(box);
+            });
+        }
+
+        function tambahTeknik() {
+            const t = document.getElementById("inputTeknikTitle").value;
+            const d = document.getElementById("inputTeknikDesc").value;
+            if (!t) { alert("Nama kejuruan wajib diisi!"); return; }
+            
+            let list = JSON.parse(localStorage.getItem("grida_teknik_list") || "[]");
+            list.push({ title: t, desc: d });
+            localStorage.setItem("grida_teknik_list", JSON.stringify(list));
+            
+            document.getElementById("inputTeknikTitle").value = "";
+            document.getElementById("inputTeknikDesc").value = "";
+            renderAdminTeknik();
+            tampilkanToast("Jurusan Teknik berhasil ditambahkan! ⚙️");
+        }
+
+        function editTeknik(index) {
+            let list = JSON.parse(localStorage.getItem("grida_teknik_list") || "[]");
+            const item = list[index];
+            document.getElementById("inputTeknikTitle").value = item.title;
+            document.getElementById("inputTeknikDesc").value = item.desc;
+            list.splice(index, 1);
+            localStorage.setItem("grida_teknik_list", JSON.stringify(list));
+            renderAdminTeknik();
+            tampilkanToast("Silakan sesuaikan data lalu klik tambah! ✏️");
+        }
+
+        function hapusTeknik(index) {
+            let list = JSON.parse(localStorage.getItem("grida_teknik_list") || "[]");
+            list.splice(index, 1);
+            localStorage.setItem("grida_teknik_list", JSON.stringify(list));
+            renderAdminTeknik();
+            tampilkanToast("Jurusan berhasil dihapus!");
+        }
+
+        // 3. Fungsi Shopie Grida
+        function renderAdminShopie() {
+            const container = document.getElementById("adminShopieList");
+            if (!container) return;
+            container.innerHTML = "";
+            let list = JSON.parse(localStorage.getItem("grida_shopie_list") || "[]");
+            
+            if (list.length === 0) {
+                container.innerHTML = `<p style="font-size: 0.85rem; color: #7a3e56; font-style: italic;">Belum ada produk.</p>`;
+                return;
+            }
+
+            list.forEach((item, index) => {
+                const box = document.createElement("div");
+                box.style.cssText = "background: #fff0f6; border: 1.5px solid #ffc2d4; border-radius: 12px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;";
+                box.innerHTML = `
+                    <div><strong style="color: #a4133c;">${item.title}</strong> - <span style="color: #e01e5a;">${item.price}</span></div>
+                    <button onclick="hapusShopie(${index})" style="background: #dc2626; color: white; border: none; padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 0.75rem;">Hapus</button>
+                `;
+                container.appendChild(box);
+            });
+        }
+
+        function tambahShopie() {
+            const t = document.getElementById("inputShopieTitle").value;
+            const img = document.getElementById("inputShopieImg").value;
+            const desc = document.getElementById("inputShopieDesc").value;
+            const p = document.getElementById("inputShopiePrice").value;
+            if (!t) { alert("Nama produk wajib diisi!"); return; }
+
+            let list = JSON.parse(localStorage.getItem("grida_shopie_list") || "[]");
+            list.push({ title: t, img: img, desc: desc, price: p });
+            localStorage.setItem("grida_shopie_list", JSON.stringify(list));
+
+            document.getElementById("inputShopieTitle").value = "";
+            document.getElementById("inputShopieImg").value = "";
+            document.getElementById("inputShopieDesc").value = "";
+            document.getElementById("inputShopiePrice").value = "";
+            renderAdminShopie();
+            tampilkanToast("Produk Shopie berhasil ditambahkan! 🛍️");
+        }
+
+        function hapusShopie(index) {
+            let list = JSON.parse(localStorage.getItem("grida_shopie_list") || "[]");
+            list.splice(index, 1);
+            localStorage.setItem("grida_shopie_list", JSON.stringify(list));
+            renderAdminShopie();
+            tampilkanToast("Produk dihapus!");
+        }
+
+        // 4. Fungsi Jadwal Storing
+        function renderAdminJadwal() {
+            const container = document.getElementById("adminJadwalList");
+            if (!container) return;
+            container.innerHTML = "";
+            let list = JSON.parse(localStorage.getItem("grida_jadwal_list") || "[]");
+            
+            if (list.length === 0) {
+                container.innerHTML = `<p style="font-size: 0.85rem; color: #7a3e56; font-style: italic;">Belum ada jadwal.</p>`;
+                return;
+            }
+
+            list.forEach((item, index) => {
+                const box = document.createElement("div");
+                box.style.cssText = "background: #fff0f6; border: 1.5px solid #ffc2d4; border-radius: 12px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;";
+                box.innerHTML = `
+                    <div><strong style="color: #a4133c;">${item.hari}</strong>: <span style="color: #7a3e56;">${item.kegiatan}</span></div>
+                    <button onclick="hapusJadwal(${index})" style="background: #dc2626; color: white; border: none; padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 0.75rem;">Hapus</button>
+                `;
+                container.appendChild(box);
+            });
+        }
+
+        function tambahJadwal() {
+            const h = document.getElementById("inputJadwalHari").value;
+            const k = document.getElementById("inputJadwalKegiatan").value;
+            if (!h) { alert("Hari wajib diisi!"); return; }
+
+            let list = JSON.parse(localStorage.getItem("grida_jadwal_list") || "[]");
+            list.push({ hari: h, kegiatan: k });
+            localStorage.setItem("grida_jadwal_list", JSON.stringify(list));
+            document.getElementById("inputJadwalHari").value = "";
+            document.getElementById("inputJadwalKegiatan").value = "";
+            renderAdminJadwal();
+            tampilkanToast("Jadwal storing ditambahkan! 📅");
+        }
+
+        function hapusJadwal(index) {
+            let list = JSON.parse(localStorage.getItem("grida_jadwal_list") || "[]");
+            list.splice(index, 1);
+            localStorage.setItem("grida_jadwal_list", JSON.stringify(list));
+            renderAdminJadwal();
+            tampilkanToast("Jadwal dihapus!");
+        }
+
+        // Utilitas Logout & Notifikasi Toast
+        function logoutAdmin() {
+            localStorage.removeItem("grida_is_logged_in");
+            window.location.href = "login.html";
+        }
+
+        function tampilkanToast(pesan) {
+            const toast = document.getElementById("toast");
+            toast.innerText = pesan;
+            toast.style.display = "block";
+            setTimeout(() => { toast.style.display = "none"; }, 3000);
+        }
+    </script>
+</body>
+</html>

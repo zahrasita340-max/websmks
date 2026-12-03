@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Beranda - SMKS PGRI 2 Geneng</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Hiasan Garis Pembatas Putus-Putus dengan Ikon di Tengah */
+        .divider-aesthetic {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 28px 0;
+        }
+        .divider-aesthetic::before,
+        .divider-aesthetic::after {
+            content: '';
+            flex: 1;
+            border-bottom: 2px dashed #ff8fab;
+        }
+        .divider-aesthetic span {
+            padding: 0 15px;
+            color: #e01e5a;
+            font-size: 1.2rem;
+            background: transparent;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img id="schoolLogo" src="https://smkpgri2geneng-ngawi.sch.id/media_library/images/ef3550c23c17d2e46d12ef7ed79621df.png" alt="Logo Grida" style="width: 40px; height: 40px; object-fit: contain;" onerror="this.style.display='none'">
+                <h1 id="schoolName">SMKS PGRI 2 GENENG</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Beranda</a></li>
+                    <li><a href="teknik-grida.html">Teknik Grida</a></li>
+                    <li><a href="shopie-grida.html">Shopie Grida</a></li>
+                    <li><a href="jadwal-storing.html">Jadwal Storing</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-content">
+            <!-- Teks Berjalan / Marquee Hiasan Pink -->
+            <div style="background: var(--light-pink); border-left: 4px solid var(--primary-pink); padding: 10px; border-radius: 5px; margin-bottom: 20px; color: var(--dark-pink);">
+                <marquee id="marqueeText" behavior="scroll" direction="left" scrollamount="5">🌸 Selamat Datang di Website Resmi SMKS PGRI 2 Geneng (Grida) - Pusat Pendidikan Kejuruan Unggul, Berkarakter & Berprestasi! ✨</marquee>
+            </div>
+
+            <h2 id="berandaJudul">Selamat Datang di Grida 👋</h2>
+            <p id="berandaDesc"><strong>SMKS PGRI 2 Geneng</strong> (Grida) berkomitmen untuk mencetak lulusan yang cerdas, terampil, dan siap kerja di dunia industri maupun berwirausaha.</p>
+
+            <div style="text-align: center; margin: 25px 0;">
+                <img id="berandaImg" src="https://businessasia.co.id/wp-content/uploads/2024/05/Peresmian-jurusan-baru-SMK-PGRI-Geneng_jpeg.jpg" alt="Lingkungan Sekolah" style="width: 100%; max-height: 380px; object-fit: cover; border-radius: 10px; border: 3px solid var(--accent-pink);">
+                <p id="berandaCaption" style="font-style: italic; color: #666; margin-top: 8px;">Suasana Lingkungan Kampus SMKS PGRI 2 Geneng 🏫💕</p>
+            </div>
+
+            <!-- Hiasan Garis Pembatas Putus-Putus di Bawah Foto -->
+            <div class="divider-aesthetic">
+                <span>💖🌸💖</span>
+            </div>
+
+            <div class="grid-container">
+                <div class="card" id="card1Box">
+                    <h3 id="card1Title">🏫 Fasilitas Modern</h3>
+                    <p id="card1Desc">Dilengkapi dengan ruang praktik, laboratorium komputer, dan bengkel standar industri.</p>
+                </div>
+                <div class="card" id="card2Box">
+                    <h3 id="card2Title">🎯 Visi & Misi</h3>
+                    <p id="card2Desc">Mewujudkan lulusan berdaya saing tinggi berlandaskan iman, taqwa, dan profesionalisme.</p>
+                </div>
+                <div class="card" id="card3Box">
+                    <h3 id="card3Title">💖 Ekstrakurikuler</h3>
+                    <p id="card3Desc">Pramuka, Paskibra, Seni Tari, Olahraga, dan pengembangan bakat lainnya.</p>
+                </div>
+            </div>
+
+            <!-- Hiasan Garis Pembatas Putus-Putus di Kolong Bawah Kartu -->
+            <div class="divider-aesthetic" style="margin-bottom: 10px;">
+                <span>🌸 ✨ 🌸</span>
+            </div>
+        </div>
+    </main>
+    <!-- Script Sinkronisasi localStorage dari Admin -->
+    <script>
+    window.addEventListener("DOMContentLoaded", () => {
+        const savedMarquee = localStorage.getItem("grida_marquee");
+        const savedJudul = localStorage.getItem("grida_beranda_judul");
+        const savedDesc = localStorage.getItem("grida_deskripsi") || localStorage.getItem("grida_beranda_desc");
+        const savedImg = localStorage.getItem("grida_foto_kampus") || localStorage.getItem("grida_beranda_img");
+        const savedCaption = localStorage.getItem("grida_caption_foto");
+        
+        const card1T = localStorage.getItem("grida_jk1_judul") || localStorage.getItem("card1_title");
+        const card1D = localStorage.getItem("grida_jk1_isi") || localStorage.getItem("card1_desc");
+        const card2T = localStorage.getItem("grida_jk2_judul") || localStorage.getItem("card2_title");
+        const card2D = localStorage.getItem("grida_jk2_isi") || localStorage.getItem("card2_desc");
+        const card3T = localStorage.getItem("grida_jk3_judul") || localStorage.getItem("card3_title");
+        const card3D = localStorage.getItem("grida_jk3_isi") || localStorage.getItem("card3_desc");
+
+        if (savedMarquee) {
+            const m = document.getElementById("marqueeText");
+            if (m) m.innerText = savedMarquee;
+        }
+        if (savedJudul) {
+            const h = document.getElementById("berandaJudul");
+            if (h) h.innerText = savedJudul;
+        }
+        if (savedDesc) {
+            const p = document.getElementById("berandaDesc");
+            if (p) p.innerHTML = savedDesc;
+        }
+        if (savedImg) {
+            const i = document.getElementById("berandaImg");
+            if (i) i.src = savedImg;
+        }
+        if (savedCaption) {
+            const c = document.getElementById("berandaCaption");
+            if (c) c.innerText = savedCaption;
+        }
+
+        if (card1T) document.getElementById("card1Title").innerText = card1T;
+        if (card1D) document.getElementById("card1Desc").innerText = card1D;
+        if (card2T) document.getElementById("card2Title").innerText = card2T;
+        if (card2D) document.getElementById("card2Desc").innerText = card2D;
+        if (card3T) document.getElementById("card3Title").innerText = card3T;
+        if (card3D) document.getElementById("card3Desc").innerText = card3D;
+    });
+    </script>
+</body>
+</html>

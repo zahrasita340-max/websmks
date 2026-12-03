@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Admin - SMKS PGRI 2 Geneng</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body style="background: linear-gradient(180deg, #fff5f9 0%, #ffe8f1 100%); min-height: 100vh; margin: 0; display: flex; flex-direction: column;">
+
+    <!-- Navbar Atas -->
+    <header class="navbar" style="background: white; border-bottom: 2px solid #ffc2d4; padding: 12px 0;">
+        <div class="container nav-container" style="max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px;">
+            <div class="brand" style="display: flex; align-items: center; gap: 12px;">
+                <img src="https://smkpgri2geneng-ngawi.sch.id/media_library/images/ef3550c23c17d2e46d12ef7ed79621df.png" alt="Logo" style="width: 40px; height: 40px; object-fit: contain;">
+                <h1 style="font-size: 1.1rem; color: #e01e5a; font-weight: 800; margin: 0;">SMKS PGRI 2 GENENG</h1>
+            </div>
+            <nav class="nav-links" style="display: flex; gap: 15px; align-items: center;">
+                <a href="index.html" style="text-decoration: none; color: #4a152b; font-weight: 600; font-size: 0.9rem;">Beranda</a>
+                <a href="teknik-grida.html" style="text-decoration: none; color: #4a152b; font-weight: 600; font-size: 0.9rem;">Teknik Grida</a>
+                <a href="shopie-grida.html" style="text-decoration: none; color: #4a152b; font-weight: 600; font-size: 0.9rem;">Shopie Grida</a>
+                <a href="jadwal-storing.html" style="text-decoration: none; color: #4a152b; font-weight: 600; font-size: 0.9rem;">Jadwal Storing</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Kotak Form Login -->
+    <div style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px;">
+        <div style="background: white; border: 3px solid #ff9ebb; border-radius: 24px; padding: 35px 30px; width: 100%; max-width: 420px; text-align: center; box-shadow: 0 15px 35px rgba(255,71,126,0.15);">
+            <div style="font-size: 2.8rem; margin-bottom: 8px;">🔐</div>
+            <h2 style="color: #a4133c; margin-bottom: 6px; font-size: 1.5rem;">Login Admin Grida</h2>
+            <p style="font-size: 0.85rem; color: #7a3e56; margin-bottom: 22px;">Silahkan masukkan username dan password Anda.</p>
+            
+            <form onsubmit="handleLogin(event)">
+                <div style="text-align: left; margin-bottom: 16px;">
+                    <label style="display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 6px; color: #a4133c;">Username:</label>
+                    <input type="text" id="adminUser" placeholder="Masukkan username..." required style="width: 100%; padding: 11px 14px; border: 2px solid #ffc2d4; border-radius: 12px; font-size: 0.92rem; outline: none; box-sizing: border-box;" />
+                </div>
+
+                <div style="text-align: left; margin-bottom: 16px;">
+                    <label style="display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 6px; color: #a4133c;">Password:</label>
+                    <input type="password" id="adminPass" placeholder="Masukkan password..." required style="width: 100%; padding: 11px 14px; border: 2px solid #ffc2d4; border-radius: 12px; font-size: 0.92rem; outline: none; box-sizing: border-box;" />
+                </div>
+
+                <p id="loginError" style="color: #dc2626; font-size: 0.82rem; margin-bottom: 14px; font-weight: 600; display: none;">⚠️ Username atau password salah!</p>
+
+                <button type="submit" style="width: 100%; background: linear-gradient(135deg, #ff477e, #e01e5a); color: white; border: none; padding: 12px; border-radius: 14px; font-weight: 700; font-size: 0.95rem; cursor: pointer; box-shadow: 0 4px 14px rgba(255,71,126,0.3);">MASUK SEKARANG</button>
+            </form>
+
+            <div style="margin-top: 20px;">
+                <a href="index.html" style="color: #7a3e56; font-size: 0.82rem; text-decoration: none; font-weight: 600;">Kembali ke <span style="color: #e01e5a;">Beranda Utama</span></a>
+            </div>
+
+            <div style="margin-top: 15px; background: #fff0f6; padding: 8px; border-radius: 8px; font-size: 0.78rem; color: #7a3e56;">
+                Info Login Default: Username: <b>admin</b> | Password: <b>123</b>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Proses Login -->
+    <script>
+        function handleLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById("adminUser").value.trim();
+            const pass = document.getElementById("adminPass").value.trim();
+
+            // Cek apakah username & password sesuai
+            if (user === "admin" && pass === "123") {
+                localStorage.setItem("grida_is_logged_in", "true");
+                window.location.href = "admin.html";
+            } else {
+                const err = document.getElementById("loginError");
+                err.style.display = "block";
+            }
+        }
+    </script>
+</body>
+</html>

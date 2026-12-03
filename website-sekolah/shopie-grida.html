@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopie Grida - SMKS PGRI 2 Geneng</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body style="font-family: 'Poppins', sans-serif;">
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img id="schoolLogo" src="https://smkpgri2geneng-ngawi.sch.id/media_library/images/ef3550c23c17d2e46d12ef7ed79621df.png" alt="Logo Grida" style="width: 40px; height: 40px; object-fit: contain;" onerror="this.style.display='none'">
+                <h1>SMKS PGRI 2 GENENG</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="teknik-grida.html">Teknik Grida</a></li>
+                    <li><a href="shopie-grida.html" class="active">Shopie Grida</a></li>
+                    <li><a href="jadwal-storing.html">Jadwal Storing</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-content">
+            <!-- Ditambahkan ID agar bisa diubah dari admin -->
+            <h2 id="tampilJudulShopiePage">Shopie Grida - Toko & Katalog Produk 🛍️</h2>
+            <p id="tampilDescShopiePage">Selamat datang di Shopie Grida! Menyediakan berbagai atribut resmi sekolah serta produk karya inovatif siswa-siswi SMKS PGRI 2 Geneng 💖✨</p>
+            
+            <div class="shopie-banner-anim" style="display: flex; align-items: center; justify-content: space-between; background: var(--light-pink); padding: 15px 20px; border-radius: 12px; margin-bottom: 25px; border: 2px solid var(--primary-pink);">
+                <div>
+                    <h3 style="color: var(--dark-pink); margin-bottom: 4px;">Belanja Produk Kreatif & Atribut Resmi</h3>
+                    <p style="color: #7a3e56; margin: 0; font-size: 0.9rem;">Dukung karya inovasi siswa-siswi SMKS PGRI 2 Geneng dengan berbelanja di sini! 🌸</p>
+                </div>
+                <div>
+                    <img src="https://media.giphy.com/media/LmNwrBhejkK9EFP504/giphy.gif" alt="Animasi Belanja" style="width: 70px; height: auto;">
+                </div>
+            </div>
+            
+            <!-- KATALOG PRODUK BAWAAN -->
+            <div class="grid-container" id="staticProductGrid">
+                <!-- Produk 1 -->
+                <div class="card" style="text-align: left; padding: 1rem;">
+                    <img src="https://down-id.img.susercontent.com/file/id-11134207-82251-mhsvb18h8zr47b" alt="Kompor Biomasa Grida" style="width: 100%; height: 160px; object-fit: cover; border-radius: 4px; margin-bottom: 0.5rem;">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.3rem; color: #a4133c;">Kompor Biomasa Grida</h3>
+                    <p style="font-size: 0.85rem; color: #555; margin-bottom: 0.5rem;">Kompor hemat energi.</p>
+                    <p style="font-weight: bold; color: #e01e5a; font-size: 1.1rem; margin-bottom: 0.8rem;">Rp 250.000</p>
+                    <a href="https://shopee.co.id/KOMPOR-BIOMASSA-i.299495486.40222952929" target="_blank" style="text-decoration: none;">
+                      <button class="btn" style="width: 100%; text-align: center; background: linear-gradient(135deg, #ff477e, #e01e5a); color: white; border: none; padding: 10px; border-radius: 8px; font-weight: 600; cursor: pointer;">Beli Sekarang</button>
+                    </a>
+                </div>
+
+                <!-- Produk 2 -->
+                <div class="card" style="text-align: left; padding: 1rem;">
+                    <img src="https://down-id.img.susercontent.com/file/id-11134207-81ztk-mf88gf3hhj4f78" alt="Troli Barang" style="width: 100%; height: 160px; object-fit: cover; border-radius: 4px; margin-bottom: 0.5rem;">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.3rem; color: #a4133c;">Troli Barang</h3>
+                    <p style="font-size: 0.85rem; color: #555; margin-bottom: 0.5rem;">Bahan kuat, kekuatan 200kg.</p>
+                    <p style="font-weight: bold; color: #e01e5a; font-size: 1.1rem; margin-bottom: 0.8rem;">Rp 400.000</p>
+                    <a href="https://shopee.co.id/TROLI-BARANG-TROLI-LORRI-TROLI-PERTANIAN-SERBA-GUNA-i.299495486.27953561986" target="_blank" style="text-decoration: none;">
+                      <button class="btn" style="width: 100%; text-align: center; background: linear-gradient(135deg, #ff477e, #e01e5a); color: white; border: none; padding: 10px; border-radius: 8px; font-weight: 600; cursor: pointer;">Beli Sekarang</button>
+                    </a>
+                </div>
+
+                <!-- Produk 3 -->
+                <div class="card" style="text-align: left; padding: 1rem;">
+                    <img src="https://mms.img.susercontent.com/id-11134207-81zte-mfcg7fw3qmmm74_tn" alt="Pin Bucket" style="width: 100%; height: 160px; object-fit: cover; border-radius: 4px; margin-bottom: 0.5rem;">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.3rem; color: #a4133c;">PIN BUCKET PC200</h3>
+                    <p style="font-size: 0.85rem; color: #555; margin-bottom: 0.5rem;">Bahan terbuat dari bahan SCM440.</p>
+                    <p style="font-weight: bold; color: #e01e5a; font-size: 1.1rem; margin-bottom: 0.8rem;">Rp 1.300.000</p>
+                    <a href="https://shopee.co.id/PIN-BUCKET-PC200~PIN-LINK-PC200~PIN-BUCKET-PC-45-BAHAN-SCM440.excavator-i.299495486.27613912708" target="_blank" style="text-decoration: none;">
+                      <button class="btn" style="width: 100%; text-align: center; background: linear-gradient(135deg, #ff477e, #e01e5a); color: white; border: none; padding: 10px; border-radius: 8px; font-weight: 600; cursor: pointer;">Beli Sekarang</button>
+                    </a>
+                </div>
+
+                <!-- Produk 4 -->
+                <div class="card" style="text-align: left; padding: 1rem;">
+                    <img src="https://down-id.img.susercontent.com/file/id-11134207-7r990-lwvj2smrezx743@resize_w450_nl.webp" alt="Palu Konde Kayu" style="width: 100%; height: 160px; object-fit: cover; border-radius: 4px; margin-bottom: 0.5rem;">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.3rem; color: #a4133c;">PALU KONDE KAYU</h3>
+                    <p style="font-size: 0.85rem; color: #555; margin-bottom: 0.5rem;">Palu berkepala rata-bulat.</p>
+                    <p style="font-weight: bold; color: #e01e5a; font-size: 1.1rem; margin-bottom: 0.8rem;">Rp 15.000</p>
+                    <a href="https://shopee.co.id/PALU-KONDE-GAGANG-KAYU-1-2LB-KECIL-i.299495486.25932596305" target="_blank" style="text-decoration: none;">
+                      <button class="btn" style="width: 100%; text-align: center; background: linear-gradient(135deg, #ff477e, #e01e5a); color: white; border: none; padding: 10px; border-radius: 8px; font-weight: 600; cursor: pointer;">Beli Sekarang</button>
+                    </a>
+                </div>
+            </div>
+
+            <!-- WADAH TAMBAHAN PRODUK DARI ADMIN -->
+            <div id="dynamicShopieContainer" class="grid-container" style="margin-top: 20px;"></div>
+        </section>
+    </main>
+
+    <footer><p>&copy; 2026 SMKS PGRI 2 Geneng (Grida). All Rights Reserved. 💖</p></footer>
+
+    <!-- Script SINKRONISASI LocalStorage dari Admin -->
+    <script>
+        window.addEventListener("DOMContentLoaded", () => {
+            // 1. Sinkronisasi Header Halaman Shopie
+            if (localStorage.getItem("grida_judul_shopie_page")) {
+                document.getElementById("tampilJudulShopiePage").innerText = localStorage.getItem("grida_judul_shopie_page");
+            }
+            if (localStorage.getItem("grida_desc_shopie_page")) {
+                document.getElementById("tampilDescShopiePage").innerText = localStorage.getItem("grida_desc_shopie_page");
+            }
+
+            // 2. Render Produk Tambahan dari Admin
+            const container = document.getElementById("dynamicShopieContainer");
+            const list = JSON.parse(localStorage.getItem("grida_shopie_list") || "[]");
+
+            if (list.length > 0 && container) {
+                list.forEach(item => {
+                    const card = document.createElement("div");
+                    card.className = "card";
+                    card.style.cssText = "text-align: left; padding: 1rem; background: white; border: 2.5px solid #ffc2d4; border-radius: 16px;";
+                    
+                    // Gambar produk (fallback ke gambar default jika kosong)
+                    const imgSrc = item.img ? item.img : "https://i.pinimg.com/736x/16/10/76/161076c55ee58a0f3711f91d2ae6cea1.jpg";
+
+                    card.innerHTML = `
+                        <img src="${imgSrc}" alt="${item.title}" style="width: 100%; height: 160px; object-fit: cover; border-radius: 4px; margin-bottom: 0.5rem;" onerror="this.src='https://i.pinimg.com/736x/16/10/76/161076c55ee58a0f3711f91d2ae6cea1.jpg'">
+                        <h3 style="font-size: 1.1rem; margin-bottom: 0.3rem; color: #a4133c;">${item.title}</h3>
+                        <p style="font-size: 0.85rem; color: #555; margin-bottom: 0.5rem;">${item.desc || 'Produk unggulan pilihan Grida 🌸'}</p>
+                        <p style="font-weight: bold; color: #e01e5a; font-size: 1.1rem; margin-bottom: 0.8rem;">${item.price}</p>
+                        <button class="btn" style="width: 100%; text-align: center; background: linear-gradient(135deg, #ff477e, #e01e5a); color: white; border: none; padding: 10px; border-radius: 8px; font-weight: 600; cursor: pointer;" onclick="alert('Silakan hubungi admin sekolah untuk pemesanan produk ini! 💖')">Pesan Sekarang</button>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

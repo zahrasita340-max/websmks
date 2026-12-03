@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Website SMKS PGRI 2 Geneng</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f39eb6; padding: 30px; margin: 0; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        h1 { color: #360925; border-bottom: 3px solid #ff69b4; padding-bottom: 10px; }
+        p, h2, li { line-height: 1.6; color: #333; }
+        
+        /* Tanda visual kalau teks ini bisa diketik */
+        [contenteditable="true"] {
+            border: 2px dashed #ff69b4;
+            padding: 5px;
+            background-color: #fff0f6;
+            border-radius: 4px;
+            outline: none;
+        }
+        [contenteditable="true"]:focus {
+            background-color: #ffe3ee;
+            border-color: #d63384;
+        }
+
+        .btn-save {
+            position: fixed; bottom: 20px; right: 20px;
+            background: #2ec4b6; color: black; font-weight: bold;
+            padding: 15px 25px; border: none; border-radius: 50px;
+            cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Setiap teks yang ada di dalam kotak pink garis putus-putus ini BISA LANGSUNG DIKETIK -->
+        <h1 contenteditable="true">SMKS PGRI 2 Geneng (Grida)</h1>
+        
+        <h2 contenteditable="true">Sambutan Kepala Sekolah</h2>
+        <p contenteditable="true">
+            Selamat datang di website resmi sekolah kami. Silakan klik teks ini menggunakan mouse kamu, lalu langsung ketik untuk mengubah kalimatnya sesuai keinginan!
+        </p>
+
+        <h2 contenteditable="true">Program Keunggulan</h2>
+        <ul>
+            <li contenteditable="true">Teknik Alat Berat (TAB) - Akreditasi A</li>
+            <li contenteditable="true">Teknik Pemesinan (TPM) - Akreditasi A</li>
+            <li contenteditable="true">Teknik Kendaraan Ringan (TKR) - Akreditasi A</li>
+            <li contenteditable="true">Teknik Komputer & Jaringan (TKJ) - Akreditasi A</li>
+        </ul>
+    </div>
+
+    <!-- Tombol untuk menyimpan hasil ketikan -->
+    <button class="btn-save" onclick="simpanTulisan()">💾 Simpan Perubahan</button>
+
+    <script>
+        // Fungsi agar editan kamu tersimpan permanen di browser komputer
+        window.addEventListener('DOMContentLoaded', function() {
+            const saved = localStorage.getItem('teks_sekolah_grida');
+            if (saved) {
+                document.querySelector('.container').innerHTML = saved;
+            }
+        });
+
+        function simpanTulisan() {
+            const isiKonten = document.querySelector('.container').innerHTML;
+            localStorage.setItem('teks_sekolah_grida', isiKonten);
+            alert("✅ Berhasil Disimpan! Perubahan teks sudah tersimpan di browser.");
+        }
+    </script>
+
+</body>
+</html>
